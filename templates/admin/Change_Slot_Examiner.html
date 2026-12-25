@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Change Slot Examiner{% endblock %}
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Change Slot Examiner</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h5>Slot Details</h5>
+
+            <p><strong>Slot ID:</strong> {{ slot.slot_id }}</p>
+            <p><strong>Examination ID:</strong> {{ slot.examination_id }}</p>
+            <p><strong>Current Examiner:</strong> {{ slot.examiner_profile.user.Name }}</p>
+            <p><strong>Start Time:</strong> {{ slot.start_datetime }}</p>
+            <p><strong>End Time:</strong> {{ slot.end_datetime }}</p>
+
+            <hr>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Select New Examiner</label>
+
+                    <select name="examiner_profile_id"
+                            class="form-select"
+                            required>
+
+                        <option value="">Choose Examiner</option>
+
+                        {% for examiner in examiners %}
+                            <option value="{{ examiner.examiner_profile_id }}">
+                                {{ examiner.user.Name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Examiner
+                </button>
+
+                <a href="{{ url_for('view_all_slots') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+{% block title %}View All Bookings{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>All Examination Bookings</h2>
+
+    {% for message in get_flashed_messages(with_categories=true) %}
+        <div class="alert alert-{{ message[0] }}">
+            {{ message[1] }}
+        </div>
+    {% endfor %}
+
+    <form method="GET" action="{{ url_for('view_all_bookings') }}" class="row mt-3 mb-3">
+
+        <div class="col-md-6">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search by Booking ID, Student ID or Student Name"
+                   value="{{ search }}">
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="{{ url_for('view_all_bookings') }}" class="btn btn-secondary">Clear</a>
+        </div>
+
+    </form>
+
+    <table class="table table-bordered table-striped mt-3">
+
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Examination ID</th>
+                <th>Slot ID</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.student_id }}</td>
+                <td>{{ booking.student.Name }}</td>
+                <td>{{ booking.examination_id }}</td>
+                <td>{{ booking.slot_id }}</td>
+                <td>{{ booking.booked_at.strftime("%d-%m-%Y %I:%M %p") }}</td>
+
+                <td>
+                    {% if booking.status == "Booked" %}
+                        <span class="badge bg-success">Booked</span>
+                    {% elif booking.status == "Cancelled" %}
+                        <span class="badge bg-danger">Cancelled</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Completed</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if booking.status == "Booked" %}
+                        <a href="{{ url_for('reschedule_booking', booking_id=booking.booking_id) }}"
+                           class="btn btn-warning btn-sm">
+                            Reschedule
+                        </a>
+                    {% else %}
+                        <span class="text-muted">Not Available</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center">
+                    No bookings available.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Student Dashboard</h2>
+    <p>Welcome, {{ current_user.Name }}!</p>
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5>Available Slots</h5>
+                    <p>View and book examination slots.</p>
+                    <a href="{{ url_for('available_slots') }}"
+                       class="btn btn-primary">
+                        View Slots
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5>My Bookings</h5>
+                    <p>View and manage your examination bookings.</p>
+
+                    <a href="{{ url_for('my_bookings') }}"
+                       class="btn btn-success">
+                        My Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5>Update Profile</h5>
+                    <p>Update your name, email and password.</p>
+
+                    <a href="{{ url_for('update_student_profile') }}"
+                       class="btn btn-warning">
+                        Update Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-5">
+        <h3>Upcoming Examinations</h3>
+        {% if upcoming_examinations %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Examination</th>
+                        <th>Start Date & Time</th>
+                        <th>End Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in upcoming_examinations %}
+                    <tr>
+                        <td>{{ booking.booking_id }}</td>
+                        <td>{{ booking.examination.title }}</td>
+                        <td>
+                            {{ booking.slot.start_datetime.strftime("%d-%m-%Y %I:%M %p") }}
+                        </td>
+                        <td>
+                            {{ booking.slot.end_datetime.strftime("%d-%m-%Y %I:%M %p") }}
+                        </td>
+                        <td>
+                            <span class="badge bg-success">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info mt-3">
+            No upcoming examinations.
+        </div>
+        {% endif %}
+    </div>
+    <div class="mt-5">
+        <h3>Examination History</h3>
+        {% if examination_history %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Examination</th>
+                        <th>Start Date & Time</th>
+                        <th>End Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in examination_history %}
+                    <tr>
+                        <td>{{ booking.booking_id }}</td>
+                        <td>{{ booking.examination.title }}</td>
+                        <td>
+                            {{ booking.slot.start_datetime.strftime("%d-%m-%Y %I:%M %p") }}
+                        </td>
+                        <td>
+                            {{ booking.slot.end_datetime.strftime("%d-%m-%Y %I:%M %p") }}
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info mt-3">
+            No examination history available.
+        </div>
+        {% endif %}
+    </div>
+    <div class="mt-5">
+        <h3>My Examination Results</h3>
+        {% if evaluations %}
+            {% for booking_id, booking_evaluations in evaluations|groupby('booking_id') %}
+                <div class="card shadow-sm mt-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            {{ booking_evaluations[0].booking.examination.title }}
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Criteria</th>
+                                        <th>Maximum Marks</th>
+                                        <th>Marks Awarded</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for evaluation in booking_evaluations %}
+                                    <tr>
+                                        <td>
+                                            {{ evaluation.rubric.criterion_name }}
+                                        </td>
+                                        <td>
+                                            {{ evaluation.rubric.max_marks }}
+                                        </td>
+                                        <td>
+                                            {{ evaluation.marks_awarded }}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% set total_marks = booking_evaluations|sum(attribute='marks_awarded') %}
+                        {% set total_max = namespace(value=0) %}
+                        {% for evaluation in booking_evaluations %}
+                            {% set total_max.value = total_max.value + evaluation.rubric.max_marks %}
+                        {% endfor %}
+                        <h5>
+                            Total Marks: {{ total_marks }} / {{ total_max.value }}
+                        </h5>
+                        <hr>
+                        <h6>Examiner Feedback</h6>
+                        {% if booking_evaluations[0].feedback %}
+                            <p>{{ booking_evaluations[0].feedback }}</p>
+                        {% else %}
+                            <p>No feedback provided.</p>
+                        {% endif %}
+
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info mt-3">
+                Your examination results are not available yet.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

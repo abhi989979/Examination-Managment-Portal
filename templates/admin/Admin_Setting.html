@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Settings{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Examination Settings</h2>
+    <form method="POST" action="{{ url_for('admin_settings') }}">
+        <div class="card p-3 mt-3">
+            <h5>Examiner Slot Creation</h5>
+
+            <label>
+                <input
+                    type="checkbox"
+                    name="examiner_slot_creation"
+                    {% if setting.examiner_slot_creation %}checked{% endif %}
+                >
+                Allow examiners to create examination slots
+            </label>
+        </div>
+        <div class="card p-3 mt-3">
+            <h5>Student Slot Booking</h5>
+            <label>
+                <input
+                    type="checkbox"
+                    name="student_slot_booking"
+                    {% if setting.student_slot_booking %}checked{% endif %}
+                >
+                Allow students to book examination slots
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">
+            Save Settings
+        </button>
+    </form>
+</div>
+{% endblock %}

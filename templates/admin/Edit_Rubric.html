@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Edit Rubric{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Rubric</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST"
+          action="{{ url_for('edit_rubric', rubric_id=rubric.rubric_id) }}">
+        <div class="mb-3">
+            <label class="form-label">Criterion Name</label>
+            <input type="text"
+                   name="criterion_name"
+                   class="form-control"
+                   value="{{ rubric.criterion_name }}"
+                   required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description"
+                      class="form-control"
+                      rows="3">{{ rubric.description or '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Maximum Marks</label>
+            <input type="number"
+                   name="max_marks"
+                   class="form-control"
+                   value="{{ rubric.max_marks }}"
+                   min="0.01"
+                   step="any"
+                   required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            Update Rubric
+        </button>
+        <a href="{{ url_for('view_rubrics') }}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

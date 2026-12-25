@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}View All Slots{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>All Examination Slots</h2>
+    {% for message in get_flashed_messages(with_categories=true) %}
+        <div class="alert alert-{{ message[0] }}">
+            {{ message[1] }}
+        </div>
+    {% endfor %}
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Slot ID</th>
+                <th>Examination ID</th>
+                <th>Examiner</th>
+                <th>Start Date & Time</th>
+                <th>End Date & Time</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slot in slots %}
+            <tr>
+                <td>{{ slot.slot_id }}</td>
+                <td>{{ slot.examination_id }}</td>
+                <td>
+                    {{ slot.examiner_profile.user.Name }}
+                </td>
+                <td>{{ slot.start_datetime }}</td>
+                <td>{{ slot.end_datetime }}</td>
+                <td>{{ slot.capacity }}</td>
+                <td>
+                    {% if slot.is_open %}
+                        <span class="badge bg-success">Open</span>
+                    {% else %}
+                        <span class="badge bg-danger">Closed</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('change_slot_examiner', slot_id=slot.slot_id) }}"
+                       class="btn btn-warning btn-sm">
+                        Change Examiner
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center">
+                    No examination slots available.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

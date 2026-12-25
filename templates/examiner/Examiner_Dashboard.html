@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Examiner Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="mb-0">Examiner Dashboard</h2>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            Logout
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card p-3 shadow-sm mt-3">
+        <h5>Welcome, {{ current_user.Name }}</h5>
+
+        {% if examiner %}
+            <p>Approval Status: {{ examiner.approval_status }}</p>
+        {% else %}
+            <p>Examiner profile not found.</p>
+        {% endif %}
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h6>Assigned Examinations</h6>
+                <h3>{{ assigned_examinations }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h6>Slots Created</h6>
+                <h3>{{ slots_created }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h6>Students Booked</h6>
+                <h3>{{ students_booked }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm p-3 h-100">
+                <h6>Pending Evaluations</h6>
+                <h3>{{ pending_evaluations }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+
+        <h4>My Assigned Examinations</h4>
+
+        {% if assignments %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mt-3">
+
+                <thead>
+                    <tr>
+                        <th>Assignment ID</th>
+                        <th>Examination Name</th>
+                        <th>Course</th>
+                        <th>Assigned At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for assignment in assignments %}
+                    <tr>
+                        <td>{{ assignment.assignment_id }}</td>
+                        <td>{{ assignment.examination.title }}</td>
+                        <td>{{ assignment.examination.course.course_name }}</td>
+                        <td>{{ assignment.assigned_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+        {% else %}
+            <div class="alert alert-info mt-3">
+                No examinations have been assigned to you yet.
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="mt-4">
+
+        <h4>Slot Management</h4>
+
+        <a href="{{ url_for('create_examiner_slot') }}"
+           class="btn btn-primary">
+            Create Examination Slot
+        </a>
+
+        <a href="{{ url_for('my_examiner_slots') }}"
+           class="btn btn-secondary">
+            View My Slots
+        </a>
+
+    </div>
+
+    <div class="mt-4">
+
+        <h4>Booked Students</h4>
+
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mt-3">
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Student Name</th>
+                        <th>Examination</th>
+                        <th>Slot Start</th>
+                        <th>Slot End</th>
+                        <th>Booking Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.booking_id }}</td>
+
+                        <td>{{ booking.student.Name }}</td>
+
+                        <td>{{ booking.slot.examination.title }}</td>
+
+                        <td>{{ booking.slot.start_datetime }}</td>
+
+                        <td>{{ booking.slot.end_datetime }}</td>
+
+                        <td>
+                            {% if booking.status == "Booked" %}
+                                <span class="badge bg-primary">
+                                    {{ booking.status }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ booking.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if booking.booking_id in evaluated_booking_ids %}
+                                <a href="{{ url_for('evaluate_student', booking_id=booking.booking_id) }}"
+                                   class="btn btn-warning btn-sm">
+                                    Edit Evaluation
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('evaluate_student', booking_id=booking.booking_id) }}"
+                                   class="btn btn-success btn-sm">
+                                    Evaluate
+                                </a>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+        {% else %}
+            <div class="alert alert-info mt-3">
+                No students have booked your examination slots yet.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

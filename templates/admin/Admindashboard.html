@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Admin Dashboard</h2>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            Logout
+        </a>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Total Courses</h5>
+                <h1>{{ total_courses }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Examinations</h5>
+                <h1>{{ total_examinations }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Examiners</h5>
+                <h1>{{ total_examiners }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Students</h5>
+                <h1>{{ total_student }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Examination Slots</h5>
+                <h1>{{ total_Examinations_slot }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 shadow-sm">
+                <h5>Bookings</h5>
+                <h1>{{ total_bookings }}</h1>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Course Management</h4>
+
+        <a href="{{ url_for('add_courses') }}" class="btn btn-primary me-2">
+            Add Course
+        </a>
+
+        <a href="{{ url_for('view_course') }}" class="btn btn-success">
+            View Courses
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Examination Management</h4>
+
+        <a href="{{ url_for('add_examination') }}" class="btn btn-primary me-2">
+            Create Examination
+        </a>
+
+        <a href="{{ url_for('view_examinations') }}" class="btn btn-success">
+            View Examinations
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Rubric Management</h4>
+
+        <a href="{{ url_for('add_rubric') }}" class="btn btn-primary me-2">
+            Add Rubric
+        </a>
+
+        <a href="{{ url_for('view_rubrics') }}" class="btn btn-success">
+            View Rubrics
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Examiner Management</h4>
+
+        <a href="{{ url_for('add_examiner') }}" class="btn btn-primary me-2">
+            Add Examiner
+        </a>
+
+        <a href="{{ url_for('view_examiners') }}" class="btn btn-success me-2">
+            View Examiners
+        </a>
+
+        <a href="{{ url_for('assign_examiner') }}" class="btn btn-warning">
+            Assign Examiner
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Examination Settings</h4>
+
+        <a href="{{ url_for('admin_settings') }}" class="btn btn-primary">
+            Manage Examination Settings
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Student Management</h4>
+
+        <a href="{{ url_for('view_students') }}" class="btn btn-primary">
+            View Students
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Slot Management</h4>
+
+        <a href="{{ url_for('view_all_slots') }}" class="btn btn-primary">
+            View All Examination Slots
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Booking Management</h4>
+
+        <a href="{{ url_for('view_all_bookings') }}" class="btn btn-primary me-2">
+            View All Bookings
+        </a>
+
+        <a href="{{ url_for('view_all_bookings') }}" class="btn btn-warning">
+            Reschedule Booking
+        </a>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <h4 class="mb-3">Examiner Assignment Management</h4>
+
+        <a href="{{ url_for('view_all_slots') }}" class="btn btn-warning">
+            Manage Examiner Assignments
+        </a>
+    </div>
+
+</div>
+{% endblock %}

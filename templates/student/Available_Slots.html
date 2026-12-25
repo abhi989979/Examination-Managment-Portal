@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Available Slots{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Available Examination Slots</h2>
+
+    <p>Search and select an examination slot for booking.</p>
+
+    {% for message in get_flashed_messages(with_categories=true) %}
+        <div class="alert alert-{{ message[0] }}">
+            {{ message[1] }}
+        </div>
+    {% endfor %}
+
+    <form method="GET" action="{{ url_for('available_slots') }}"
+          class="row g-3 mt-3">
+
+        <div class="col-md-6">
+            <label class="form-label">Search Examination</label>
+
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Enter examination name"
+                   value="{{ search }}">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Filter by Course</label>
+
+            <select name="course_id" class="form-select">
+
+                <option value="">All Courses</option>
+
+                {% for course in courses %}
+                    <option value="{{ course.course_id }}"
+                        {% if selected_course == course.course_id %}
+                            selected
+                        {% endif %}>
+                        {{ course.course_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+
+    </form>
+
+    <table class="table table-bordered table-striped mt-4">
+
+        <thead>
+            <tr>
+                <th>Slot ID</th>
+                <th>Examination</th>
+                <th>Course</th>
+                <th>Start Date & Time</th>
+                <th>End Date & Time</th>
+                <th>Remaining Seats</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in slot_data %}
+
+                {% set slot = item.slot %}
+
+                <tr>
+
+                    <td>{{ slot.slot_id }}</td>
+
+                    <td>{{ slot.examination.title }}</td>
+
+                    <td>{{ slot.examination.course.course_name }}</td>
+
+                    <td>
+                        {{ slot.start_datetime.strftime("%d-%m-%Y %I:%M %p") }}
+                    </td>
+
+                    <td>
+                        {{ slot.end_datetime.strftime("%d-%m-%Y %I:%M %p") }}
+                    </td>
+
+                    <td>{{ item.remaining_seats }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('book_slot', slot_id=slot.slot_id) }}">
+
+                            <button type="submit" class="btn btn-primary">
+                                Book Slot
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No examination slots are available.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a href="{{ url_for('student_dashboard') }}"
+       class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+
+    <a href="{{ url_for('my_bookings') }}"
+       class="btn btn-success">
+        My Bookings
+    </a>
+
+</div>
+
+{% endblock %}

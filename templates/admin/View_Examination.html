@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}View Examination{% endblock %}
+{% block content %}
+<div class="container mt-4">
+
+    <h2>View Examination</h2>
+
+    <form method="GET" action="{{ url_for('view_examinations') }}" class="row mt-3 mb-3">
+        <div class="col-md-6">
+            <input type="text" name="search"
+                   class="form-control"
+                   placeholder="Search by Examination ID or Title"
+                   value="{{ search }}">
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="{{ url_for('view_examinations') }}" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Examination ID</th>
+                <th>Title</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Duration</th>
+                <th>Location</th>
+                <th>Maximum Marks</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for exam in examinations %}
+            <tr>
+                <td>{{ exam.examination_id }}</td>
+                <td>{{ exam.title }}</td>
+                <td>{{ exam.course.course_name }}</td>
+                <td>{{ exam.examination_date.strftime('%d-%m-%Y') }}</td>
+                <td>{{ exam.examination_time.strftime('%H:%M') }}</td>
+                <td>{{ exam.duration }}</td>
+                <td>{{ exam.location }}</td>
+                <td>{{ exam.max_marks }}</td>
+                <td>{{ exam.status }}</td>
+
+                <td>
+                    <a href="{{ url_for('edit_examination', examination_id=exam.examination_id) }}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_examination', examination_id=exam.examination_id) }}"
+                          style="display:inline;">
+
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Are you sure you want to delete this examination?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="10" class="text-center">
+                    No examinations found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('add_examination') }}" class="btn btn-primary">
+        Add New Examination
+    </a>
+</div>
+{% endblock %}

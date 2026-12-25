@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Rubric{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Add Examination Rubric</h2>
+
+    <form method="POST" action="{{ url_for('add_rubric') }}">
+
+        <div class="mb-3">
+            <label class="form-label">Select Examination</label>
+
+            <select name="examination_id" class="form-select" required>
+                <option value="">Select Examination</option>
+
+                {% for exam in examinations %}
+                    <option value="{{ exam.examination_id }}">
+                        {{ exam.title }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Criterion Name</label>
+            <input type="text" name="criterion_name"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description"
+                      class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Maximum Marks</label>
+            <input type="number" name="max_marks"
+                   class="form-control"
+                   min="0.01" step="any" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Add Rubric
+        </button>
+
+        <a href="{{ url_for('Admindashboard') }}"class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+
+{% endblock %}

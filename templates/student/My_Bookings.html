@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>My Examination Bookings</h2>
+    <p>Here you can view all your examination bookings.</p>
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Examination</th>
+                <th>Slot ID</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.examination.title }}</td>
+                <td>{{ booking.slot_id }}</td>
+                <td>
+                    {{ booking.booked_at.strftime("%d-%m-%Y %I:%M %p") }}
+                </td>
+                <td>{{ booking.status }}</td>
+
+                <td>
+                    {% if booking.status == "Booked" %}
+
+                    <form method="POST"
+                          action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}">
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Are you sure you want to cancel this booking?')">
+                            Cancel Booking
+                        </button>
+                    </form>
+                    {% else %}
+                    <span class="text-muted">No Action</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">
+                    You have not booked any examinations yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('student_dashboard') }}"
+       class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+</div>
+{% endblock %}

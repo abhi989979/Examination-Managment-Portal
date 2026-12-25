@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Assign Examiner{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Assign Examiner</h2>
+    <div class="card p-4 shadow-sm mt-3">
+        <form method="POST" action="{{ url_for('assign_examiner') }}">
+            <div class="mb-3">
+                <label class="form-label">Select Examination</label>
+                <select name="examination_id" class="form-select" required>
+                    <option value="">Choose Examination</option>
+                    {% for exam in examinations %}
+                    <option value="{{ exam.examination_id }}">
+                        {{ exam.title }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Select Examiner</label>
+                <select name="examiner_profile_id" class="form-select" required>
+                    <option value="">Choose Examiner</option>
+
+                    {% for examiner in examiners %}
+                    <option value="{{ examiner.examiner_profile_id }}">
+                        {{ examiner.user.Name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                Assign Examiner
+            </button>
+        </form>
+    </div>
+    <h4 class="mt-4">Existing Assignments</h4>
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Examination</th>
+                    <th>Examiner</th>
+                    <th>Assigned At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td>{{ assignment.examination.title }}</td>
+                    <td>{{ assignment.examiner_profile.user.Name }}</td>
+                    <td>{{ assignment.assigned_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3" class="text-center">
+                        No examiners assigned yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Evaluate Student{% endblock %}
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Evaluate Student</h2>
+
+    <div class="card p-3 shadow-sm mt-3">
+        <h5>Student Details</h5>
+        <p>
+            <strong>Student Name:</strong>
+            {{ booking.student.Name }}
+        </p>
+
+        <p>
+            <strong>Examination:</strong>
+            {{ booking.examination.title }}
+        </p>
+
+        <p>
+            <strong>Booking ID:</strong>
+            {{ booking.booking_id }}
+        </p>
+    </div>
+
+    <div class="card p-3 shadow-sm mt-4">
+
+        <h5>
+            {% if existing_marks %}
+                Update Evaluation Marks
+            {% else %}
+                Enter Evaluation Marks
+            {% endif %}
+        </h5>
+
+        <form method="POST">
+
+            {% for rubric in rubrics %}
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    <strong>{{ rubric.criterion_name }}</strong>
+                    (Maximum Marks: {{ rubric.max_marks }})
+                </label>
+
+                <p>{{ rubric.description }}</p>
+
+                <input
+                    type="number"
+                    name="marks_{{ rubric.rubric_id }}"
+                    class="form-control"
+                    min="0"
+                    max="{{ rubric.max_marks }}"
+                    step="0.01"
+                    value="{{ existing_marks[rubric.rubric_id].marks_awarded if rubric.rubric_id in existing_marks else '' }}"
+                    placeholder="Enter marks"
+                    required
+                >
+
+            </div>
+
+            {% endfor %}
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Feedback
+                </label>
+
+                <textarea
+                    name="feedback"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Enter feedback for the student"
+                >{% if existing_marks %}{{ existing_marks.values() | list | first | attr('feedback') or '' }}{% endif %}</textarea>
+
+            </div>
+            <button type="submit" class="btn btn-success">
+                {% if existing_marks %}
+                    Update Evaluation
+                {% else %}
+                    Submit Evaluation
+                {% endif %}
+            </button>
+            <a
+                href="{{ url_for('examiner_dashboard') }}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

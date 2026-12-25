@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Examiner{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Edit Examiner Details</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Examiner Name</label>
+            <input type="text" name="Name" class="form-control"
+                   value="{{ examiner.user.Name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="Email" class="form-control"
+                   value="{{ examiner.user.Email }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" name="department" class="form-control"
+                   value="{{ examiner.department or '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Qualification</label>
+            <input type="text" name="qualification" class="form-control"
+                   value="{{ examiner.qualification or '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Changes
+        </button>
+
+        <a href="{{ url_for('view_examiners') }}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

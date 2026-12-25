@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block title %}Create Examination Slot{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Create Examination Slot</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Select Examination</label>
+            <select name="examination_id" class="form-control" required>
+                <option value="">Select Examination</option>
+
+                {% for exam in examinations %}
+                <option value="{{ exam.examination_id }}">
+                    {{ exam.title }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Start Date and Time</label>
+            <input type="datetime-local"
+                   name="start_datetime"
+                   class="form-control"
+                   required>
+        </div>
+        <div class="mb-3">
+            <label>End Date and Time</label>
+            <input type="datetime-local"
+                   name="end_datetime"
+                   class="form-control"
+                   required>
+        </div>
+        <div class="mb-3">
+            <label>Capacity</label>
+            <input type="number"
+                   name="capacity"
+                   class="form-control"
+                   min="1"
+                   required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            Create Slot
+        </button>
+    </form>
+</div>
+{% endblock %}
